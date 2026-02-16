@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Буумайрам!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f9c5d1, #c2e9fb);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: #ff4081;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #2196f3;
+            margin-bottom: 20px;
+        }
+        
+        .birthday-girl {
+            font-size: 2.2rem;
+            color: #e91e63;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .message-box {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .photo-box {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideInRight 1s ease-out;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #ffccd5, #b5e6ff);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder i {
+            font-size: 100px;
+            color: #ff4081;
+            margin-bottom: 15px;
+        }
+        
+        .photo-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: -75px;
+            left: -75px;
+        }
+        
+        .photo-placeholder::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            bottom: -60px;
+            right: -60px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff4081, #ff80ab);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #2196f3, #64b5f6);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, #4caf50, #81c784);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(45deg, #ff9800, #ffb74d);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .wishes-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1.5s ease-out;
+        }
+        
+        .wishes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .wish-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .wish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .wish-card i {
+            font-size: 24px;
+            color: #ff4081;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4081;
+            opacity: 0;
+            animation: float 5s linear infinite;
+        }
+        
+        .counter {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #666;
+        }
+        
+        .counter-number {
+            font-weight: bold;
+            color: #ff4081;
+            font-size: 1.5rem;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .birthday-girl {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts-container"></div>
+    
+    <div class="container">
+        <header>
+            <h1>С Днем Рождения!</h1>
+            <h2>Дорогой <span class="birthday-girl">Буумайрам</span></h2>
+            <p>Пусть этот день будет наполнен радостью, улыбками и самыми теплыми пожеланиями!</p>
+            <div class="counter">
+                Вы получили <span class="counter-number" id="wish-count">0</span> пожеланий!
+            </div>
+        </header>
+        
+        <section class="main-content">
+            <div class="message-box">
+                <h2><i class="fas fa-gift"></i> Поздравление</h2>
+                <p>Дорогой Буумайрам, от всего сердца поздравляем Вас с днем рождения! 🎉</p>
+                <p>В этот чудесный день хотим пожелать Вам безграничного счастья, крепкого здоровья, успехов во всех начинаниях и исполнения самых заветных желаний.</p>
+                <p>Пусть каждый Ваш день будет наполнен радостными моментами, теплом и любовью близких людей. Оставайтесь таким же прекрасным, добрым и удивительным!</p>
+                <p>Пусть жизнь дарит Вам только приятные сюрпризы, а впереди ждут увлекательные приключения и новые достижения. Желаем, чтобы Вы всегда шли по жизни с улыбкой и уверенностью!</p>
+                <p>С праздником Вас! 🎂🎈</p>
+            </div>
+            
+            <div class="Фото">
+                <h2><i class="fas fa-camera"></i> Фото Буумайрама</h2>
+                <div class="photo-placeholder">
+                    <i class="fas fa-birthday-cake"></i>
+                    <p>Здесь может быть Ваша фотография!</p>
+                </div>
+                <p>Загрузите свою фотографию сюда, чтобы сделать сайт персонализированным!</p>
+                <button class="btn btn-secondary" id="upload-photo">
+                    <i class="fas fa-upload"></i> Загрузить фото
+                </button>
+            </div>
+        </section>
+        
+        <section class="controls">
+            <button class="btn btn-primary" id="play-music">
+                <i class="fas fa-music"></i> Включить музыку
+            </button>
+            <button class="btn btn-success" id="show-wishes">
+                <i class="fas fa-star"></i> Показать пожелания
+            </button>
+            <button class="btn btn-warning" id="confetti-btn">
+                <i class="fas fa-birthday-cake"></i> Запустить конфетти
+            </button>
+            <button class="btn btn-secondary" id="add-wish">
+                <i class="fas fa-heart"></i> Добавить пожелание
+            </button>
+        </section>
+        
+        <section class="wishes-section" id="wishes-section" style="display: none;">
+            <h2><i class="fas fa-heart"></i> Пожелания для Буумайрама</h2>
+            <div class="wishes-container" id="wishes-container">
+                <!-- Пожелания будут добавляться динамически -->
+            </div>
+        </section>
+        
+        <footer>
+            <p>Создано с ❤️ специально для Буумайрама</p>
+            <p>©️ День Рождения 2026</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Элементы DOM
+        const playMusicBtn = document.getElementById('play-music');
+        const showWishesBtn = document.getElementById('show-wishes');
+        const confettiBtn = document.getElementById('confetti-btn');
+        const addWishBtn = document.getElementById('add-wish');
+        const uploadPhotoBtn = document.getElementById('upload-photo');
+        const wishesSection = document.getElementById('wishes-section');
+        const wishesContainer = document.getElementById('wishes-container');
+        const heartsContainer = document.getElementById('hearts-container');
+        const wishCountElement = document.getElementById('wish-count');
+        
+        // Счетчик пожеланий
+        let wishCount = 0;
+        let musicPlaying = false;
+        let audioContext;
+        let oscillator;
+        
+        // Начальные пожелания
+        const initialWishes = [
+            { icon: 'fas fa-heart', text: 'Желаю бесконечного счастья и улыбок каждый день!' },
+            { icon: 'fas fa-star', text: 'Пусть сбудутся все твои мечты и желания!' },
+            { icon: 'fas fa-gem', text: 'Крепкого здоровья и неугасающей энергии!' },
+            { icon: 'fas fa-plane', text: 'Интересных путешествий и новых открытий!' },
+            { icon: 'fas fa-music', text: 'Много радостных моментов и веселья!' },
+            { icon: 'fas fa-graduation-cap', text: 'Успехов в работе и новых карьерных высот!' },
+            { icon: 'fas fa-umbrella-beach', text: 'Чаще отдыхать и наслаждаться жизнью!' },
+            { icon: 'fas fa-hand-peace', text: 'Душевного спокойствия и гармонии!' }
+        ];
+        
+        // Инициализация пожеланий
+        function initializeWishes() {
+            initialWishes.forEach(wish => {
+                addWishToPage(wish.icon, wish.text);
+            });
+        }
+        
+        // Добавление пожелания на страницу
+        function addWishToPage(icon, text) {
+            const wishCard = document.createElement('div');
+            wishCard.className = 'wish-card';
+            wishCard.innerHTML = `
+                <i class="${icon}"></i>
+                <p>${text}</p>
+            `;
+            wishesContainer.appendChild(wishCard);
+            wishCount++;
+            wishCountElement.textContent = wishCount;
+        }
+        
+        // Создание летающих сердечек
+        function createHearts() {
+            const heartCount = 50;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                // Случайная позиция
+                const left = Math.random() * 100;
+                const animationDuration = 3 + Math.random() * 7;
+                const delay = Math.random() * 5;
+                
+                heart.style.left = `${left}vw`;
+                heart.style.animationDuration = `${animationDuration}s`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Создание конфетти
+        function createConfetti() {
+            const confettiCount = 150;
+            const colors = ['#ff4081', '#2196f3', '#4caf50', '#ff9800', '#9c27b0'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'heart';
+                confetti.innerHTML = '<i class="fas fa-star"></i>';
+                
+                // Случайная позиция и цвет
+                const left = Math.random() * 100;
+                const animationDuration = 1 + Math.random() * 3;
+                const delay = Math.random() * 2;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                confetti.style.left = `${left}vw`;
+                confetti.style.animationDuration = `${animationDuration}s`;
+                confetti.style.animationDelay = `${delay}s`;
+                confetti.style.color = color;
+                confetti.style.fontSize = `${10 + Math.random() * 20}px`;
+                
+                heartsContainer.appendChild(confetti);
+                
+                // Удаление конфетти после анимации
+                setTimeout(() => {
+                    confetti.remove();
+                }, (animationDuration + delay) * 1000);
+            }
+        }
+        
+        // Воспроизведение простой мелодии
+        function playBirthdayMelody() {
+            if (!musicPlaying) {
+                try {
+                    // Создаем простую мелодию с использованием Web Audio API
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    // Настройки звука
+                    oscillator.type = 'sine';
+                    gainNode.gain.value = 0.1;
+                    
+                    // Последовательность нот для "Happy Birthday"
+                    const notes = [392, 392, 440, 392, 523, 494, 392, 392, 440, 392, 587, 523];
+                    const durations = [0.3, 0.3, 0.5, 0.5, 0.5, 1, 0.3, 0.3, 0.5, 0.5, 0.5, 1];
+                    
+                    let currentTime = audioContext.currentTime;
+                    
+                    // Воспроизведение каждой ноты
+                    notes.forEach((frequency, index) => {
+                        oscillator.frequency.setValueAtTime(frequency, currentTime);
+                        currentTime += durations[index];
+                    });
+                    
+                    oscillator.start();
+                    oscillator.stop(currentTime);
+                    
+                    musicPlaying = true;
+                    playMusicBtn.innerHTML = '<i class="fas fa-stop"></i> Остановить музыку';
+                    
+                    // Сброс состояния после окончания мелодии
+                    setTimeout(() => {
+                        musicPlaying = false;
+                        playMusicBtn.innerHTML = '<i class="fas fa-music"></i> Включить музыку';
+                    }, 4000);
+                    
+                } catch (error) {
+                    console.log("Аудио не поддерживается:", error);
+                    alert("К сожалению, воспроизведение музыки не поддерживается в вашем браузере.");
+                }
+            } else {
+                // Остановка музыки
+                if (oscillator) {
+                    oscillator.stop();
+                }
+                musicPlaying = false;
+                playMusicBtn.innerHTML = '<i class="fas fa-music"></i> Включить музыку';
+            }
+        }
+        
+        // Показать/скрыть раздел с пожеланиями
+        function toggleWishesSection() {
+            if (wishesSection.style.display === 'none' || wishesSection.style.display === '') {
+                wishesSection.style.display = 'block';
+                showWishesBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Скрыть пожелания';
+            } else {
+                wishesSection.style.display = 'none';
+                showWishesBtn.innerHTML = '<i class="fas fa-star"></i> Показать пожелания';
+            }
+        }
+        
+        // Добавить новое пожелание
+        function addNewWish() {
+            const wishTexts = [
+                "Пусть каждый день приносит Вам радость!",
+                "Желаем Вам море улыбок и позитива!",
+                "Пусть удача всегда будет на Вашей стороне!",
+                "Желаем Вам настоящей дружбы и верных друзей!",
+                "Пусть Ваша жизнь будет яркой и насыщенной!",
+                "Желаем Вам осуществления всех целей и планов!",
+                "Пусть Вас окружают любовь и забота!",
+                "Желаем Вам вдохновения и творческих успехов!"
+            ];
+            
+            const icons = ['fas fa-heart', 'fas fa-star', 'fas fa-sun', 'fas fa-gem', 'fas fa-moon', 'fas fa-cloud', 'fas fa-feather-alt', 'fas fa-leaf'];
+            
+            const randomText = wishTexts[Math.floor(Math.random() * wishTexts.length)];
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            
+            addWishToPage(randomIcon, randomText);
+            
+            // Анимация добавления
+            const newWish = wishesContainer.lastChild;
+            newWish.style.transform = 'scale(0)';
+            
+            setTimeout(() => {
+                newWish.style.transition = 'transform 0.5s ease';
+                newWish.style.transform = 'scale(1)';
+            }, 10);
+        }
+        
+        // Загрузка фото (имитация)
+        function uploadPhoto() {
+            alert("В реальном приложении здесь была бы загрузка фото. Для демо просто изменим цвет фона!");
+            
+            const photoPlaceholder = document.querySelector('.photo-placeholder');
+            const colors = ['#ffccd5', '#b5e6ff', '#c7f9cc', '#fde4cf', '#e0c3fc'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            photoPlaceholder.style.background = `linear-gradient(45deg, ${randomColor}, ${colors[(colors.indexOf(randomColor) + 1) % colors.length]})`;
+            
+            // Добавим анимацию
+            photoPlaceholder.style.animation = 'pulse 1s';
+            setTimeout(() => {
+                photoPlaceholder.style.animation = '';
+            }, 1000);
+        }
+        
+        // Инициализация событий
+        function initializeEvents() {
+            playMusicBtn.addEventListener('click', playBirthdayMelody);
+            showWishesBtn.addEventListener('click', toggleWishesSection);
+            confettiBtn.addEventListener('click', createConfetti);
+            addWishBtn.addEventListener('click', addNewWish);
+            uploadPhotoBtn.addEventListener('click', uploadPhoto);
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeWishes();
+            createHearts();
+            initializeEvents();
+            
+            // Автоматический запуск конфетти при загрузке
+            setTimeout(() => {
+                createConfetti();
+            }, 1000);
+            
+            // Добавление пожелания каждые 30 секунд (для демо)
+            setInterval(() => {
+                if (wishCount < 20) { // Ограничим максимальное количество
+                    addNewWish();
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
